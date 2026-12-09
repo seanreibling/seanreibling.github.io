@@ -446,6 +446,92 @@ resizeImagesInSlideshows();
 
 
 
+let caseStudyEnhancementsCleanup = null;
+
+function initCaseStudyEnhancements() {
+  if (caseStudyEnhancementsCleanup) {
+    caseStudyEnhancementsCleanup();
+    caseStudyEnhancementsCleanup = null;
+  }
+
+  const content = document.querySelector(".case-study-content");
+  const progress = document.querySelector(".case-study-progress");
+  const progressFill = document.querySelector(".case-study-progress__fill");
+  if (!content || !progress || !progressFill) return;
+
+  const exit = document.querySelector(".exit");
+  const headings = Array.from(content.querySelectorAll(".case-study-section-heading"));
+  const toc = content.querySelector(".case-study-toc");
+  const links = toc ? Array.from(toc.querySelectorAll("a[href^='#']")) : [];
+  let scrollFrame = null;
+
+  const update = () => {
+    const exitTop = exit
+      ? exit.getBoundingClientRect().top + window.scrollY
+      : content.getBoundingClientRect().bottom + window.scrollY;
+    const progressEnd = Math.max(1, exitTop - window.innerHeight);
+    const progressRatio = Math.min(1, Math.max(0, window.scrollY / progressEnd));
+    progressFill.style.transform = `scaleX(${progressRatio})`;
+    progress.classList.toggle("is--leaving", Boolean(exit && exitTop <= window.scrollY + window.innerHeight));
+
+    let activeHeading = null;
+    const activationLine = window.innerHeight * 0.4;
+    for (const heading of headings) {
+      if (heading.getBoundingClientRect().top <= activationLine) {
+        activeHeading = heading;
+      } else {
+        break;
+      }
+    }
+
+    for (const link of links) {
+      const isActive = Boolean(activeHeading && link.hash === `#${activeHeading.id}`);
+      if (isActive) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    }
+  };
+
+  const scheduleUpdate = () => {
+    if (scrollFrame !== null) return;
+    scrollFrame = window.requestAnimationFrame(() => {
+      scrollFrame = null;
+      update();
+    });
+  };
+
+  const handleTocClick = (event) => {
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest("a[href^='#']");
+    if (!link || !toc || !toc.contains(link)) return;
+
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+
+    event.preventDefault();
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    window.history.replaceState(window.history.state, "", link.hash);
+  };
+
+  window.addEventListener("scroll", scheduleUpdate, { passive: true });
+  window.addEventListener("resize", scheduleUpdate);
+  toc?.addEventListener("click", handleTocClick);
+  update();
+
+  caseStudyEnhancementsCleanup = () => {
+    window.removeEventListener("scroll", scheduleUpdate);
+    window.removeEventListener("resize", scheduleUpdate);
+    toc?.removeEventListener("click", handleTocClick);
+    if (scrollFrame !== null) window.cancelAnimationFrame(scrollFrame);
+  };
+}
+
+initCaseStudyEnhancements();
+swup.hooks.on("content:replace", initCaseStudyEnhancements);
+
 //Case Study Footer Homepage Preload
 
 let exitScrollListener = null; // globally scoped so we can remove it

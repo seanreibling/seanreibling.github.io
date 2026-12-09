@@ -119,6 +119,10 @@ p {
   font-weight: 400;
 }
 
+strong {
+  font-weight: 700;
+}
+
 .title {
   font-family: "Azeret Mono";
   font-weight: 300;
@@ -151,6 +155,93 @@ p {
 
 .heading.is--bold {
   font-weight: 600;
+}
+
+.heading.is--small.is--bold,
+.heading.is--section-title {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.case-study-section-heading {
+  scroll-margin-top: 84px;
+}
+
+.case-study-section-number {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 1em;
+  margin-right: 0.3em;
+}
+
+.case-study-toc {
+  display: none;
+}
+
+.case-study-toc[hidden] {
+  display: none;
+}
+
+@media only screen and (min-width: 1024px) {
+  .case-study-toc {
+    display: block;
+    position: fixed;
+    top: 50%;
+    left: clamp(24px, calc((100vw - 1100px) / 2 + 24px), 120px);
+    width: 200px;
+    background-color: transparent;
+    border: 0;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    transform: translateY(-50%);
+    z-index: 20;
+    scrollbar-width: none;
+  }
+
+  .case-study-toc::-webkit-scrollbar {
+    display: none;
+  }
+
+  .case-study-toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .case-study-toc li {
+    margin: 2px 0;
+  }
+
+  .case-study-toc a {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 4px;
+    min-height: 32px;
+    padding: 5px 0;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 13px;
+    line-height: 1.35;
+    transition: color 0.2s ease;
+  }
+
+  .case-study-toc a:hover,
+  .case-study-toc a[aria-current="location"] {
+    color: white;
+  }
+
+  .case-study-toc a > span:last-child {
+    transition: font-size 0.2s ease, font-weight 0.2s ease;
+  }
+
+  .case-study-toc a[aria-current="location"] > span:last-child {
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .case-study-toc__number {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.65;
+  }
 }
 
 .is--dim {
@@ -1192,6 +1283,32 @@ footer {
   position: relative;
 }
 
+.case-study-progress {
+  position: fixed;
+  z-index: 9998;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  pointer-events: none;
+  transform: translateY(0);
+  transition: transform 0.22s ease-in;
+}
+
+.case-study-progress.is--leaving {
+  transform: translateY(100%);
+}
+
+.case-study-progress__fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: white;
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
 #home-preload {
   pointer-events: none;
   position: fixed;
@@ -1210,6 +1327,14 @@ footer {
 @media only screen and (max-width: 991px) {
   .exit {
     height: 100vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-study-toc a,
+  .case-study-toc a > span:last-child,
+  .case-study-progress {
+    transition: none;
   }
 }
 

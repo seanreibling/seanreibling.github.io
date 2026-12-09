@@ -1,0 +1,155 @@
+{
+  "version": "1.0",
+  "lastUpdated": "2024-12-09T15:00:00.000Z",
+  "caseStudies": [
+    {
+      "id": "gracetoronto",
+      "title": "Grace Toronto",
+      "year": 2024,
+      "description": "Full redesign and rebuild of a 900-person church's digital presence, serving over 43,000 active users annually from discovery and research through to a custom Webflow build with CMS integration.",
+      "caseStudyType": "long-form",
+      "heroBanner": {
+        "imagePath": "../assets/projects/graceto/seanreibling_project_graceto_sample.png",
+        "altText": "Grace Toronto banner placeholder"
+      },
+      "heroHeading": "End-to-end UX, visual design, and front-end development",
+      "heroDescription": "A full redesign and rebuild of a 900-person church's digital presence, serving over 43,000 active users annually from discovery and research through to a custom Webflow build with CMS integration.\n\nGrace Toronto is a downtown Toronto church occupying a 200-year-old heritage building on Jarvis Street. It has a congregation of roughly 900 people with a wide demographic spread, rooted in traditional Reformed theology but with a distinctly young, urban character.",
+      "metadata": {
+        "role": "Lead Designer and Developer (sole contributor)",
+        "timeline": "6 months to launch",
+        "tools": [
+          "Figma",
+          "Webflow",
+          "GitHub",
+          "JavaScript"
+        ],
+        "disciplines": [
+          "UX Research",
+          "Information Architecture",
+          "Visual Design",
+          "Front-end Development"
+        ],
+        "client": "Grace Toronto",
+        "year": 2024
+      },
+      "sections": [
+        {
+          "id": "case-study-brief",
+          "number": 1,
+          "title": "The Brief",
+          "content": [
+            {
+              "type": "text",
+              "content": "Before any design work began, I defined three pillars that would frame every decision made throughout the project.\n\n<strong>Efficiency:</strong> How could the site make it faster and easier for regular attendees to complete their most common tasks? Getting to the sermon library, finding event information, accessing the donation platform, and locating staff contacts were all taking more steps than they should.\n\n<strong>Outreach:</strong> How could the site better serve people who were encountering Grace Toronto for the first time? Whether someone was searching for a new church or simply curious about Christianity, the website needed to answer their questions clearly and make a genuine first impression.\n\n<strong>Design:</strong> How could the site visually reflect the feel of Grace Toronto Church? The church had a distinct character that had potential for better visual expression.\n\nThese three pillars were defined upfront and presented to stakeholders before research began, ensuring that every subsequent decision had a clear framework to be evaluated against."
+            }
+          ]
+        },
+        {
+          "id": "case-study-research",
+          "number": 2,
+          "title": "Research",
+          "content": [
+            {
+              "type": "text",
+              "content": "Before opening Figma, I needed to understand what was actually broken. I designed and distributed a survey to the Grace Toronto congregation, targeting two distinct user groups with separate question flows: regular attendees and staff members. The survey received 31 completed responses from a representative sample of both staff and congregation members, with an additional 48 partial submissions.\n\nThe questions covered five areas: navigation and task completion, events and announcements, ministry content, newcomer experience, and design perception.\n\nFour clear themes emerged from the responses:"
+            },
+            {
+              "type": "image",
+              "imagePath": "../assets/projects/graceto/seanreibling_project_graceto_1-1.png",
+              "altText": "Grace Toronto before website screenshot",
+              "caption": "Figure 01: Before/After Homepage Comparison",
+              "imageElement": "is--desktop",
+              "backgroundColor": "cs--bgcol--7",
+              "hasCaption": true
+            },
+            {
+              "type": "text",
+              "content": "<strong>Navigation friction was the most consistent pain point.</strong> Multiple respondents described needing too many clicks to reach frequently visited pages. One attendee had the bulletin URL memorized because the path through the navigation was too cumbersome. Another noted that shorter direct URLs like /give, /bulletin, and /about would meaningfully improve their experience. The events page, one of the most visited sections, required several clicks to reach from the homepage.\n\n<strong>Events and announcements were not surfaced prominently enough.</strong> Respondents consistently noted that significant church-wide events like conferences and seasonal gatherings were buried at the same visual level as routine weekly announcements. Several suggested a dedicated calendar view with filtering by ministry type. One respondent noted that a major conference should be highlighted on the front page rather than appearing as just another item in a list."
+            },
+            {
+              "type": "quote",
+              "content": "Research made the core issue impossible to ignore: people were not struggling to understand content, they were struggling to find it."
+            }
+          ]
+        },
+        {
+          "id": "case-study-ia",
+          "number": 3,
+          "title": "Information Architecture",
+          "content": [
+            {
+              "type": "text",
+              "content": "With the research findings in hand, the next step was restructuring how the site was organized before touching any visual design. The old Squarespace site had grown organically without deliberate planning, meaning pages were added as needs arose. This resulted in a navigation that reflected the church's internal organizational structure rather than how a visitor or attendee would actually look for things.\n\nI audited every existing page, then identified every page that needed to exist. I reorganized these into a new structure built around user intent rather than internal church departments. The revised IA covered fifteen top-level navigation categories, each with clearly defined sub-pages. To bring clarity to the complexity of the site, I developed a colour coding system in Figma to distinguish between different page types at a glance."
+            },
+            {
+              "type": "image",
+              "imagePath": "../assets/projects/graceto/seanreibling_project_graceto_sample.png",
+              "altText": "Grace Toronto information architecture placeholder",
+              "caption": "Figure 03: Colour-Coded Information Architecture Map (Placeholder)",
+              "imageElement": "is--desktop",
+              "backgroundColor": "cs--bgcol--7",
+              "hasCaption": true
+            }
+          ]
+        }
+      ],
+      "visualContent": [],
+      "settings": {
+        "visible": true,
+        "passwordProtected": false,
+        "bodyClass": "is--gracetoronto"
+      }
+    },
+    {
+      "id": "urbanbarn",
+      "title": "Urban Barn",
+      "year": 2023,
+      "description": "Design and development of e-commerce platform for sustainable home goods retailer.",
+      "caseStudyType": "long-form",
+      "heroBanner": {
+        "imagePath": "../assets/projects/urban-barn/banner.png",
+        "altText": "Urban Barn banner"
+      },
+      "heroHeading": "E-commerce platform design and development",
+      "heroDescription": "A complete redesign of Urban Barn's digital presence, focusing on sustainable home goods and eco-conscious shopping.",
+      "metadata": {
+        "role": "Lead Designer",
+        "timeline": "4 months",
+        "tools": [
+          "Figma",
+          "React",
+          "Shopify"
+        ],
+        "disciplines": [
+          "UX Design",
+          "E-commerce",
+          "Visual Design"
+        ],
+        "client": "Urban Barn",
+        "year": 2023
+      },
+      "sections": [
+        {
+          "id": "case-study-overview",
+          "number": 1,
+          "title": "Overview",
+          "content": [
+            {
+              "type": "text",
+              "content": "Urban Barn is a sustainable home goods retailer focused on eco-friendly, durable products for modern living.\n\nThe challenge was to redesign their e-commerce platform to better communicate their brand values and improve the shopping experience."
+            }
+          ]
+        }
+      ],
+      "visualContent": [],
+      "settings": {
+        "visible": true,
+        "passwordProtected": false,
+        "bodyClass": "is--urbanbarn"
+      }
+    }
+  ],
+  "metadata": {
+    "totalCaseStudies": 2
+  }
+}
