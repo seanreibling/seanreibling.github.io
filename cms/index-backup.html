@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Study CMS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .cms-container {
+            display: flex;
+            height: 100vh;
+        }
+
+        .cms-sidebar {
+            width: 280px;
+            background: #fff;
+            border-right: 1px solid #e0e0e0;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .cms-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cms-header {
+            background: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cms-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px;
+        }
+
+        .cms-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .case-study-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .case-study-item {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .case-study-item:hover {
+            border-color: #000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .case-study-item.active {
+            background: #000;
+            color: #fff;
+            border-color: #000;
+        }
+
+        .case-study-item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .case-study-item-meta {
+            font-size: 12px;
+            opacity: 0.6;
+        }
+
+        .case-study-item.active .case-study-item-meta {
+            opacity: 0.8;
+        }
+
+        .btn {
+            padding: 10px 15px;
+            background: #000;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: #333;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #000;
+            border: 1px solid #e0e0e0;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-danger {
+            background: #d32f2f;
+        }
+
+        .btn-danger:hover {
+            background: #b71c1c;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #000;
+            box-shadow: 0 0 0 2px rgba(0,0,0,0.1);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .tab-button {
+            padding: 10px 15px;
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 14px;
+            color: #666;
+            transition: all 0.2s;
+        }
+
+        .tab-button.active {
+            color: #000;
+            border-bottom-color: #000;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .section-list {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .section-item {
+            background: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 15px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .section-title-display {
+            font-weight: 600;
+        }
+
+        .block-list {
+            margin-left: 15px;
+            padding-left: 15px;
+            border-left: 2px solid #e0e0e0;
+            margin-top: 10px;
+        }
+
+        .block-item {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            padding: 10px;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .success-message {
+            background: #4caf50;
+            color: #fff;
+            padding: 12px 15px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+
+        .error-message {
+            background: #f44336;
+            color: #fff;
+            padding: 12px 15px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .password-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .password-modal-content {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .password-modal-content h2 {
+            margin-bottom: 20px;
+        }
+
+        .password-modal-content .form-group {
+            margin-bottom: 20px;
+        }
+
+        .password-modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .info-panel {
+            background: #f5f5f5;
+            border-left: 4px solid #000;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        .info-panel p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div id="passwordModal" class="password-modal">
+        <div class="password-modal-content">
+            <h2>CMS Authentication</h2>
+            <div class="form-group">
+                <label for="passwordInput">Master Password</label>
+                <input type="password" id="passwordInput" placeholder="Enter password">
+            </div>
+            <div class="password-modal-buttons">
+                <button class="btn btn-secondary" onclick="document.getElementById('passwordInput').value = ''">Cancel</button>
+                <button class="btn" onclick="authenticateCMS()">Authenticate</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="cmsApp" class="hidden">
+        <div class="cms-container">
+            <div class="cms-sidebar">
+                <h3 class="cms-title">Case Studies</h3>
+                <div class="case-study-list" id="caseStudyList"></div>
+                <button class="btn" style="width: 100%; margin-top: 20px;" onclick="createNewCaseStudy()">+ New Case Study</button>
+            </div>
+
+            <div class="cms-main">
+                <div class="cms-header">
+                    <div>
+                        <h2 id="currentCaseStudyTitle" style="font-size: 20px; font-weight: 600;">Select a case study</h2>
+                    </div>
+                    <div class="header-buttons">
+                        <button class="btn btn-secondary" onclick="showSettings()">Settings</button>
+                        <button class="btn" onclick="saveCaseStudy()">Save Changes</button>
+                    </div>
+                </div>
+
+                <div class="cms-content">
+                    <div id="welcomeScreen">
+                        <div class="info-panel">
+                            <p><strong>Welcome to the Case Study CMS</strong></p>
+                            <p>Select a case study from the left sidebar to edit it, or create a new one.</p>
+                        </div>
+                    </div>
+
+                    <div id="editorScreen" class="hidden">
+                        <div id="successMessage" class="success-message hidden"></div>
+                        <div id="errorMessage" class="error-message hidden"></div>
+
+                        <div class="tab-buttons">
+                            <button class="tab-button active" onclick="switchTab('basic')">Basic Info</button>
+                            <button class="tab-button" onclick="switchTab('hero')">Hero Section</button>
+                            <button class="tab-button" onclick="switchTab('metadata')">Metadata</button>
+                            <button class="tab-button" onclick="switchTab('content')">Content</button>
+                            <button class="tab-button" onclick="switchTab('settings')">Settings</button>
+                        </div>
+
+                        <!-- Basic Info Tab -->
+                        <div id="basicTab" class="tab-content active">
+                            <div class="form-group">
+                                <label for="caseStudyId">Case Study ID (slug)</label>
+                                <input type="text" id="caseStudyId" placeholder="e.g., gracetoronto">
+                            </div>
+                            <div class="form-group">
+                                <label for="caseStudyTitle">Title</label>
+                                <input type="text" id="caseStudyTitle" placeholder="e.g., Grace Toronto">
+                            </div>
+                            <div class="form-group">
+                                <label for="caseStudyType">Case Study Type</label>
+                                <select id="caseStudyType" onchange="handleTypeChange()">
+                                    <option value="long-form">Long-form (sections with paragraphs)</option>
+                                    <option value="visual-first">Visual-first (pull quotes and images)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="caseStudyDescription">Description (shown on homepage)</label>
+                                <textarea id="caseStudyDescription" placeholder="Brief description of the case study"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="caseStudyYear">Year</label>
+                                <input type="number" id="caseStudyYear" placeholder="2024">
+                            </div>
+                        </div>
+
+                        <!-- Hero Section Tab -->
+                        <div id="heroTab" class="tab-content">
+                            <div class="form-group">
+                                <label for="heroBannerPath">Hero Banner Image Path</label>
+                                <input type="text" id="heroBannerPath" placeholder="../assets/projects/graceto/banner.png">
+                            </div>
+                            <div class="form-group">
+                                <label for="heroBannerAlt">Hero Banner Alt Text</label>
+                                <input type="text" id="heroBannerAlt" placeholder="Description of banner image">
+                            </div>
+                            <div class="form-group">
+                                <label for="heroHeading">Main Heading (Subheading)</label>
+                                <input type="text" id="heroHeading" placeholder="End-to-end UX, visual design, and front-end development">
+                            </div>
+                            <div class="form-group">
+                                <label for="heroDescription">Hero Description</label>
+                                <textarea id="heroDescription" placeholder="A full redesign and rebuild..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Metadata Tab -->
+                        <div id="metadataTab" class="tab-content">
+                            <div class="form-group">
+                                <label for="metaRole">Role</label>
+                                <input type="text" id="metaRole" placeholder="Lead Designer and Developer">
+                            </div>
+                            <div class="form-group">
+                                <label for="metaTimeline">Timeline</label>
+                                <input type="text" id="metaTimeline" placeholder="6 months to launch">
+                            </div>
+                            <div class="form-group">
+                                <label for="metaTools">Tools (comma-separated)</label>
+                                <textarea id="metaTools" placeholder="Figma, Webflow, GitHub, JavaScript"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="metaDisciplines">Disciplines (comma-separated)</label>
+                                <textarea id="metaDisciplines" placeholder="UX Research, Visual Design, Front-end Development"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="metaClient">Client</label>
+                                <input type="text" id="metaClient" placeholder="Grace Toronto">
+                            </div>
+                            <div class="form-group">
+                                <label for="metaYear">Year</label>
+                                <input type="number" id="metaYear" placeholder="2024">
+                            </div>
+                        </div>
+
+                        <!-- Content Tab -->
+                        <div id="contentTab" class="tab-content">
+                            <div id="contentEditor"></div>
+                        </div>
+
+                        <!-- Settings Tab -->
+                        <div id="settingsTab" class="tab-content">
+                            <div class="form-group">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="settingsVisible">
+                                    <label for="settingsVisible" style="margin-bottom: 0;">Visible on homepage</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="settingsPasswordProtected">
+                                    <label for="settingsPasswordProtected" style="margin-bottom: 0;">Password protected</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="settingsBodyClass">Body CSS Class</label>
+                                <input type="text" id="settingsBodyClass" placeholder="is--gracetoronto">
+                            </div>
+                            <div class="button-group">
+                                <button class="btn btn-danger" onclick="deleteCaseStudy()">Delete Case Study</button>
+                                <button class="btn" onclick="generateHTML()">Generate & Download HTML</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data schema (inlined to avoid module import issues)
+        const CMS_CONFIG = {
+            masterPasswordHash: 'a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3',
+            imageElements: [
+                'is--hero', 'is--grid', 'is--desktop', 'is--desktopcut', 'is--mobile', 'is--mobileframe',
+                'is--video', 'is--slideshow', 'is--large', 'is--xlarge', 'is--small', 'is--caption',
+                'is--text', 'is--section', 'is--quote', 'is--bold', 'is--link', 'is--dim', 'is--light'
+            ],
+            backgroundColors: ['cs--bgcol--1', 'cs--bgcol--2', 'cs--bgcol--3', 'cs--bgcol--4', 'cs--bgcol--6', 'cs--bgcol--7', 'cs--bgcol--8']
+        };
+
+        function createCaseStudyTemplate() {
+            return {
+                id: '', title: '', year: new Date().getFullYear(), description: '',
+                caseStudyType: 'long-form',
+                heroBanner: { imagePath: '', altText: '' },
+                heroHeading: '', heroDescription: '',
+                metadata: { role: '', timeline: '', tools: [], disciplines: [], client: '', year: new Date().getFullYear() },
+                sections: [], visualContent: [],
+                settings: { visible: true, passwordProtected: false, bodyClass: '' }
+            };
+        }
+
+        function createSectionTemplate() {
+            return { id: '', number: 1, title: '', content: [] };
+        }
+
+        function createContentBlockTemplate(type = 'text') {
+            const templates = {
+                text: { type: 'text', content: '' },
+                image: { type: 'image', imagePath: '', altText: '', caption: '', imageElement: 'is--desktop', backgroundColor: '', hasCaption: false },
+                quote: { type: 'quote', content: '', imageElement: 'is--quote' },
+                metadata: { type: 'metadata', items: [] }
+            };
+            return templates[type] || templates.text;
+        }
+        
+        // Global state
+        let caseStudies = [];
+        let currentCaseStudy = null;
+        let authenticated = false;
+        const MASTER_PASSWORD = 'password'; // Change this!
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCaseStudies();
+            if (!authenticated) {
+                document.getElementById('cmsApp').classList.add('hidden');
+            } else {
+                document.getElementById('passwordModal').style.display = 'none';
+                document.getElementById('cmsApp').classList.remove('hidden');
+            }
+        });
+
+        window.authenticateCMS = function() {
+            const password = document.getElementById('passwordInput').value;
+            if (password === MASTER_PASSWORD) {
+                authenticated = true;
+                document.getElementById('passwordModal').style.display = 'none';
+                document.getElementById('cmsApp').classList.remove('hidden');
+                loadCaseStudies();
+            } else {
+                alert('Invalid password');
+                document.getElementById('passwordInput').value = '';
+            }
+        };
+
+        function loadCaseStudies() {
+            const data = localStorage.getItem('caseStudiesData');
+            caseStudies = data ? JSON.parse(data) : [];
+            renderCaseStudyList();
+        }
+
+        function saveCaseStudies() {
+            localStorage.setItem('caseStudiesData', JSON.stringify(caseStudies));
+        }
+
+        function renderCaseStudyList() {
+            const listEl = document.getElementById('caseStudyList');
+            listEl.innerHTML = '';
+
+            caseStudies.forEach(cs => {
+                const item = document.createElement('div');
+                item.className = `case-study-item ${currentCaseStudy?.id === cs.id ? 'active' : ''}`;
+                item.innerHTML = `
+                    <div class="case-study-item-title">${cs.title || 'Untitled'}</div>
+                    <div class="case-study-item-meta">${cs.caseStudyType} • ${cs.year}</div>
+                `;
+                item.onclick = () => loadCaseStudy(cs);
+                listEl.appendChild(item);
+            });
+        }
+
+        function loadCaseStudy(cs) {
+            currentCaseStudy = cs;
+            renderCaseStudyList();
+            document.getElementById('welcomeScreen').classList.add('hidden');
+            document.getElementById('editorScreen').classList.remove('hidden');
+            document.getElementById('currentCaseStudyTitle').textContent = cs.title || 'Untitled';
+            populateForm();
+        }
+
+        function populateForm() {
+            if (!currentCaseStudy) return;
+
+            const cs = currentCaseStudy;
+            document.getElementById('caseStudyId').value = cs.id || '';
+            document.getElementById('caseStudyTitle').value = cs.title || '';
+            document.getElementById('caseStudyType').value = cs.caseStudyType || 'long-form';
+            document.getElementById('caseStudyDescription').value = cs.description || '';
+            document.getElementById('caseStudyYear').value = cs.year || new Date().getFullYear();
+
+            document.getElementById('heroBannerPath').value = cs.heroBanner?.imagePath || '';
+            document.getElementById('heroBannerAlt').value = cs.heroBanner?.altText || '';
+            document.getElementById('heroHeading').value = cs.heroHeading || '';
+            document.getElementById('heroDescription').value = cs.heroDescription || '';
+
+            const meta = cs.metadata || {};
+            document.getElementById('metaRole').value = meta.role || '';
+            document.getElementById('metaTimeline').value = meta.timeline || '';
+            document.getElementById('metaTools').value = (meta.tools || []).join(', ');
+            document.getElementById('metaDisciplines').value = (meta.disciplines || []).join(', ');
+            document.getElementById('metaClient').value = meta.client || '';
+            document.getElementById('metaYear').value = meta.year || new Date().getFullYear();
+
+            document.getElementById('settingsVisible').checked = cs.settings?.visible !== false;
+            document.getElementById('settingsPasswordProtected').checked = cs.settings?.passwordProtected || false;
+            document.getElementById('settingsBodyClass').value = cs.settings?.bodyClass || '';
+
+            renderContentEditor();
+        }
+
+        window.saveCaseStudy = function() {
+            if (!currentCaseStudy) return;
+
+            currentCaseStudy.id = document.getElementById('caseStudyId').value;
+            currentCaseStudy.title = document.getElementById('caseStudyTitle').value;
+            currentCaseStudy.caseStudyType = document.getElementById('caseStudyType').value;
+            currentCaseStudy.description = document.getElementById('caseStudyDescription').value;
+            currentCaseStudy.year = parseInt(document.getElementById('caseStudyYear').value);
+
+            currentCaseStudy.heroBanner = {
+                imagePath: document.getElementById('heroBannerPath').value,
+                altText: document.getElementById('heroBannerAlt').value
+            };
+            currentCaseStudy.heroHeading = document.getElementById('heroHeading').value;
+            currentCaseStudy.heroDescription = document.getElementById('heroDescription').value;
+
+            currentCaseStudy.metadata = {
+                role: document.getElementById('metaRole').value,
+                timeline: document.getElementById('metaTimeline').value,
+                tools: document.getElementById('metaTools').value.split(',').map(t => t.trim()).filter(t => t),
+                disciplines: document.getElementById('metaDisciplines').value.split(',').map(d => d.trim()).filter(d => d),
+                client: document.getElementById('metaClient').value,
+                year: parseInt(document.getElementById('metaYear').value)
+            };
+
+            currentCaseStudy.settings = {
+                visible: document.getElementById('settingsVisible').checked,
+                passwordProtected: document.getElementById('settingsPasswordProtected').checked,
+                bodyClass: document.getElementById('settingsBodyClass').value
+            };
+
+            saveCaseStudies();
+            showMessage('Case study saved successfully!', 'success');
+        };
+
+        window.createNewCaseStudy = function() {
+            const newCS = createCaseStudyTemplate();
+            newCS.id = `case-study-${Date.now()}`;
+            caseStudies.push(newCS);
+            saveCaseStudies();
+            loadCaseStudy(newCS);
+        };
+
+        window.deleteCaseStudy = function() {
+            if (!currentCaseStudy) return;
+            if (confirm('Are you sure you want to delete this case study?')) {
+                caseStudies = caseStudies.filter(cs => cs.id !== currentCaseStudy.id);
+                currentCaseStudy = null;
+                saveCaseStudies();
+                renderCaseStudyList();
+                document.getElementById('welcomeScreen').classList.remove('hidden');
+                document.getElementById('editorScreen').classList.add('hidden');
+                showMessage('Case study deleted', 'success');
+            }
+        };
+
+        window.switchTab = function(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-button').forEach(el => {
+                el.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabName + 'Tab').classList.add('active');
+            event.target.classList.add('active');
+        };
+
+        window.handleTypeChange = function() {
+            renderContentEditor();
+        };
+
+        function renderContentEditor() {
+            const editor = document.getElementById('contentEditor');
+            const type = document.getElementById('caseStudyType').value;
+
+            if (type === 'long-form') {
+                editor.innerHTML = `
+                    <h3>Sections</h3>
+                    <div id="sectionsContainer"></div>
+                    <button class="btn" onclick="addSection()" style="margin-top: 15px;">+ Add Section</button>
+                `;
+                renderSections();
+            } else {
+                editor.innerHTML = `
+                    <h3>Visual Content</h3>
+                    <div id="visualContentContainer"></div>
+                    <button class="btn" onclick="addVisualContent()" style="margin-top: 15px;">+ Add Content Block</button>
+                `;
+                renderVisualContent();
+            }
+        }
+
+        function renderSections() {
+            if (!currentCaseStudy.sections) {
+                currentCaseStudy.sections = [];
+            }
+
+            const container = document.getElementById('sectionsContainer');
+            container.innerHTML = '';
+
+            currentCaseStudy.sections.forEach((section, index) => {
+                const sectionEl = document.createElement('div');
+                sectionEl.className = 'section-item';
+                sectionEl.innerHTML = `
+                    <div class="section-header">
+                        <div class="section-title-display">${String(section.number).padStart(2, '0')}: ${section.title || 'Untitled'}</div>
+                        <button class="btn btn-secondary" onclick="editSection(${index})">Edit</button>
+                        <button class="btn btn-danger" onclick="deleteSection(${index})">Delete</button>
+                    </div>
+                `;
+                container.appendChild(sectionEl);
+            });
+        }
+
+        window.addSection = function() {
+            if (!currentCaseStudy.sections) {
+                currentCaseStudy.sections = [];
+            }
+            const newSection = createSectionTemplate();
+            newSection.number = currentCaseStudy.sections.length + 1;
+            newSection.id = `case-study-section-${newSection.number}`;
+            currentCaseStudy.sections.push(newSection);
+            editSection(currentCaseStudy.sections.length - 1);
+        };
+
+        window.editSection = function(index) {
+            // TODO: Implement section editor modal
+            alert('Section editor coming soon');
+        };
+
+        window.deleteSection = function(index) {
+            if (confirm('Delete this section?')) {
+                currentCaseStudy.sections.splice(index, 1);
+                // Renumber
+                currentCaseStudy.sections.forEach((s, i) => { s.number = i + 1; });
+                renderSections();
+            }
+        };
+
+        function renderVisualContent() {
+            if (!currentCaseStudy.visualContent) {
+                currentCaseStudy.visualContent = [];
+            }
+
+            const container = document.getElementById('visualContentContainer');
+            container.innerHTML = '';
+
+            currentCaseStudy.visualContent.forEach((block, index) => {
+                const blockEl = document.createElement('div');
+                blockEl.className = 'block-item';
+                blockEl.innerHTML = `
+                    ${block.type}: ${block.type === 'pull-quote' ? (block.content ? block.content.substring(0, 50) + '...' : 'Empty') : (block.imagePath || 'No image')}
+                    <button class="btn btn-secondary" style="margin-left: 10px;" onclick="deleteVisualContent(${index})">Delete</button>
+                `;
+                container.appendChild(blockEl);
+            });
+        }
+
+        window.addVisualContent = function() {
+            if (!currentCaseStudy.visualContent) {
+                currentCaseStudy.visualContent = [];
+            }
+            // TODO: Show dialog to add pull-quote or image
+            alert('Visual content editor coming soon');
+        };
+
+        window.deleteVisualContent = function(index) {
+            currentCaseStudy.visualContent.splice(index, 1);
+            renderVisualContent();
+        };
+
+        window.generateHTML = function() {
+            if (!currentCaseStudy || !currentCaseStudy.id) {
+                alert('Please save the case study first');
+                return;
+            }
+
+            // For now, just show an alert
+            alert('HTML generation coming soon. HTML will be generated and downloaded.');
+        };
+
+        window.showSettings = function() {
+            switchTab('settings');
+        };
+
+        function showMessage(message, type) {
+            const msgEl = type === 'success' 
+                ? document.getElementById('successMessage')
+                : document.getElementById('errorMessage');
+            
+            msgEl.textContent = message;
+            msgEl.classList.remove('hidden');
+
+            setTimeout(() => {
+                msgEl.classList.add('hidden');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
