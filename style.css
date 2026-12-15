@@ -922,9 +922,9 @@ main {
   object-position: center;
 }
 
-/* html, body {
+html, body {
   overflow-x: hidden;
-} */
+}
 
 .blank {
   height: 48px;
