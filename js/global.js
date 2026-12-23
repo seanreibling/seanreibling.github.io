@@ -1,6 +1,6 @@
 // This client-side prompt is a deterrent; the case-study files remain public.
 (() => {
-  const passwordHash = "03c6122eab205088943e4507801c4201e43e3b48969b3dc5e07b1003e367979c";
+  const passwordHash = "71b996db930586ab6cd3b9c13066425b9ed268e4033ea70cfef050e171f8dce3";
   const sessionKey = `case-study-access:${passwordHash}`;
   const protectedPaths = new Set(["/portfolio/urbanbarn", "/portfolio/allstate"]);
   let destination = null;
@@ -26,6 +26,8 @@
     dialog.querySelector(".password-dialog__error").textContent = "";
     dialog.querySelector("input").removeAttribute("aria-invalid");
     dialog.showModal();
+    document.documentElement.classList.add("scroll--disabled");
+    document.body.classList.add("scroll--disabled");
     dialog.querySelector("input").focus();
   }
 
@@ -46,18 +48,26 @@
       <h2 class="heading is--large" id="password-dialog-title">Password required</h2>
       <form class="password-dialog__form">
         <div class="password-dialog__field">
-          <input class="password-dialog__input" id="case-study-password" type="password"
+          <input class="heading password-dialog__input" id="case-study-password" type="password"
             aria-label="Password" placeholder="Enter password here" autocomplete="current-password"
             required aria-describedby="password-dialog-error">
-          <button class="password-dialog__submit" type="submit">
-            View case study <img src="/assets/icons/arw-r.svg" alt="">
+          <button class="btn password-dialog__submit" type="submit">
+            View Case Study <img class="btn__icon" src="/assets/icons/arw-r.svg" alt="">
           </button>
         </div>
-        <p class="password-dialog__error" id="password-dialog-error" role="status"></p>
+        <p class="heading password-dialog__error" id="password-dialog-error" role="status"></p>
       </form>`;
     document.body.appendChild(dialog);
 
     dialog.querySelector(".password-dialog__close").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+      if (event.target !== dialog) return;
+      const bounds = dialog.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom) {
+        dialog.close();
+      }
+    });
     dialog.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
         event.preventDefault();
@@ -65,6 +75,8 @@
       }
     });
     dialog.addEventListener("close", () => {
+      document.documentElement.classList.remove("scroll--disabled");
+      document.body.classList.remove("scroll--disabled");
       if (document.documentElement.hasAttribute("data-protected-page") && !isUnlocked()) {
         window.location.assign("/");
       }
