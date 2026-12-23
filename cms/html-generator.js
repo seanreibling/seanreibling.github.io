@@ -39,7 +39,7 @@ export class HTMLGenerator {
             <div class="logo"><a href="/" id="wordmark" class="wordmark">Sean Reibling</a></div>
             <div class="nav__links" id="links">
                 <a href="https://linkedin.com/in/seanreibling" target="_blank" class="heading link noudl">LinkedIn</a>
-                <a href="" target="_blank" class="heading link noudl">Resume</a>
+                <a href="https://www.dropbox.com/scl/fi/6a9fucg18dxef8984aiio/seanreibling_resume.pdf?rlkey=410a2v14mfnr71zdnj3cke84e&st=fd4fpjbh&dl=0" target="_blank" class="heading link noudl">Resume</a>
             </div>
             <div class="nav__close" id="close">
                 <a href="/" class="close"><img src="../assets/icons/close.svg"></a>
@@ -332,7 +332,7 @@ export class ServerHTMLGenerator {
             <div class="logo"><a href="/" id="wordmark" class="wordmark">Sean Reibling</a></div>
             <div class="nav__links" id="links">
                 <a href="https://linkedin.com/in/seanreibling" target="_blank" class="heading link noudl">LinkedIn</a>
-                <a href="" target="_blank" class="heading link noudl">Resume</a>
+                <a href="https://www.dropbox.com/scl/fi/6a9fucg18dxef8984aiio/seanreibling_resume.pdf?rlkey=410a2v14mfnr71zdnj3cke84e&st=fd4fpjbh&dl=0" target="_blank" class="heading link noudl">Resume</a>
             </div>
             <div class="nav__close" id="close">
                 <a href="/" class="close"><img src="../assets/icons/close.svg"></a>

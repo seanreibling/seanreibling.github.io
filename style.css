@@ -866,7 +866,7 @@ html[data-protected-page]:not([data-case-study-unlocked]) #swup {
 }
 
 .password-dialog__field:focus-within {
-  border-color: rgba(255, 255, 255, 0.55);
+  border-color: rgba(255, 255, 255, 0.24);
 }
 
 .password-dialog__input {
