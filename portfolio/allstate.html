@@ -7,7 +7,7 @@
     <title>Project - Allstate Insurance</title>
     <link rel="shortcut icon" type="image/png" href="https://seanreibling.github.io/assets/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="https://seanreibling.github.io/assets/webclip.png">
-    <meta name="description" content="Allstate Insurance mobile app case study.">
+    <meta name="description" content="A redesign of Allstate Canada's mobile claims experience, from future-state journey mapping through to the final interface and developer handoff.">
     <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#000000">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,7 +21,7 @@
     <link rel="prefetch" href="/" as="document">
 </head>
 
-<body>
+<body class="is--allstate">
     <noscript><p class="protected-noscript">JavaScript is required to open this case study. <a class="link" href="/">Return home</a>.</p></noscript>
     <nav id="nav" class="slide--down">
         <div class="nav__container">
@@ -40,16 +40,197 @@
     <main id="swup" class="transition-fade">
         <section class="container">
             <section class="ps__hero">
+                <!-- Image 01: deck p.35; three or four final screens, including the injury question, claim details form and claim status timeline. -->
                 <div class="block is--hero">
-                    <div class="case-study-placeholder" role="img" aria-label="Image placeholder"></div>
+                    <div class="case-study-placeholder" role="img" aria-label="Image 01 placeholder: redesigned claims flow"></div>
                 </div>
                 <div class="ptop--8">
-                    <h1 class="title is--light">Allstate Insurance</h1>
-                    <h1 class="heading is--xlarge mtop--16">Mobile app case study</h1>
+                    <h1 class="title is--light">Allstate Insurance Mobile App</h1>
+                    <h1 class="heading is--xlarge mtop--16">Claims experience design for a national insurer</h1>
                 </div>
                 <div class="block is--text">
-                    <p>Case study details coming soon.</p>
+                    <p>A redesign of Allstate Canada's mobile claims experience, from future-state journey mapping through to the final interface and developer handoff.</p>
+                    <div class="metadata">
+                        <div>
+                            <h3 class="title mbot--8">Role</h3>
+                            <h3 class="heading is--small">Associate Designer, four-person UI/UX team</h3>
+                        </div>
+                        <div>
+                            <h3 class="title mbot--8">Timeline</h3>
+                            <h3 class="heading is--small">Four-month engagement</h3>
+                        </div>
+                        <div>
+                            <h3 class="title mbot--8">Tools</h3>
+                            <h3 class="heading is--small">Figma, FigJam, Mural</h3>
+                        </div>
+                        <div>
+                            <h3 class="title mbot--8">Disciplines</h3>
+                            <h3 class="heading is--small">Journey Mapping, Visual Design, Design Systems, Developer Handoff</h3>
+                        </div>
+                    </div>
                 </div>
+            </section>
+
+            <section class="content">
+                <div class="block is--text">
+                    <h2 class="heading is--small is--bold">Overview</h2>
+                    <p>Allstate Insurance approached EY to rethink three connected products: a consumer mobile app, a desktop interface for employees, and a broker experience. This case study covers the consumer mobile app, and within it the part of the product that mattered most to the business: the experience of filing a claim after a car accident.</p>
+                    <p>I joined a four-person UI/UX team working alongside EY's insurance consulting group and Allstate's own leadership. The team handled discovery, research, information architecture and the final interface. My work concentrated on the future-state journey map, the visual direction, the final high-fidelity designs, and the component documentation we handed to developers.</p>
+                </div>
+
+                <div class="block is--text">
+                    <h2 class="heading is--small is--bold">The Problem</h2>
+                    <p>Allstate's customers were not using the mobile app to file claims at the scene of an accident, which was the moment the app was supposed to be most useful. Fewer than half of the customers who needed to file a claim started one in the app, and a further share of those who did start abandoned the process partway through.</p>
+                    <p>The interface was also visually dated. Allstate had recently refreshed its brand, and the app had not followed. Anyone who opened it was looking at an older version of the company than the one on every other touchpoint.</p>
+                </div>
+
+                <!-- Image 02: optional full-width before state; not in the deck. -->
+                <figure class="block allstate-figure">
+                    <div class="allstate-image-placeholder" role="img" aria-label="Image 02 placeholder: optional before state"></div>
+                </figure>
+
+                <div class="block is--text">
+                    <h2 class="heading is--small is--bold">Research</h2>
+                    <p>The team's research lead ran interviews with Allstate customers to understand how people experienced the existing claims process, and whether they knew it existed at all. I attended several of these sessions.</p>
+                    <p>Three findings shaped everything that followed.</p>
+                    <p><strong>People did not know the feature existed.</strong> A significant share of customers were unaware they could file a claim in the app. The feature was not surfaced anywhere they would encounter it before they needed it.</p>
+                    <p><strong>People assumed it would be difficult.</strong> Among those who knew about it, there was a consistent expectation that filing a claim digitally would be complicated, and that assumption was enough to send them to a phone call instead.</p>
+                    <p><strong>People who started felt overwhelmed.</strong> The customers who did begin a claim described being confronted with too much at once. The form asked for everything up front, at a moment when the person filling it in had just been in a car accident.</p>
+                    <p>That last finding reframed the problem for me. The abandonment rate was not a usability detail. It was the product asking a great deal of someone in one of the worst moments of their week.</p>
+                </div>
+
+                <!-- Image 03: deck p.33, user testing synthesis board; crop to a legible section and check that no participant names appear. -->
+                <figure class="block allstate-figure">
+                    <div class="allstate-image-placeholder" role="img" aria-label="Image 03 placeholder: interview synthesis board"></div>
+                    <figcaption class="title">Figure 03 - Interview synthesis across contextual background, individual claims experiences, and opportunities to improve the process.</figcaption>
+                </figure>
+
+                <div class="block is--text">
+                    <h2 class="heading is--small is--bold">Design Principles</h2>
+                    <p>Before we designed anything, the team defined three principles. They came directly out of the research, and we returned to them whenever a decision was contested.</p>
+                    <p><strong>Help the customer feel at ease.</strong> The design needed to promote calm and order through a process that was intuitive, simplified and visually uncluttered.</p>
+                    <p><strong>Understand and empathize.</strong> Being in a car accident is stressful. The experience had to be built from an understanding of where the user was standing when they opened the app, not from how the business thinks about claims.</p>
+                    <p><strong>Think beyond the existing experience.</strong> Rather than making the current process faster, we asked what a genuinely proactive claims experience would look like.</p>
+                </div>
+
+                <div class="block is--text">
+                    <h2 class="heading is--small is--bold">The Claims Journey</h2>
+                    <p>The team had mapped a rough future-state journey in Mural. I found it hard to read and harder to work from, so I rebuilt it in FigJam, working closely with the service design lead on the content and structure.</p>
+                    <p>The rebuilt map tracked a single realistic scenario across six stages, from the incident itself through to claim settlement. It separated what the customer is doing from what happens behind the line of visibility, ran the broker journey alongside it, and plotted customer and adjuster sentiment across the whole arc, with current state and future state side by side.</p>
+                    <p>Making it legible mattered more than it sounds. The map became the reference document the whole team worked from, including the consulting and client-side stakeholders who were not designers. A journey map nobody can read does not do the job it exists to do.</p>
+                </div>
+
+                <!-- Image 04: deck p.28, full journey map; export clean from FigJam. -->
+                <figure class="block allstate-figure">
+                    <div class="allstate-image-placeholder" role="img" aria-label="Image 04 placeholder: future-state journey map"></div>
+                    <figcaption class="title">Figure 04 - The future-state journey map, tracking the customer's actions across six stages with the broker journey running alongside and a line of visibility separating what the customer sees from what happens behind it.</figcaption>
+                </figure>
+
+                <!-- Image 05: deck p.29, sentiment layer; crop to customer and adjuster sentiment lines. -->
+                <figure class="block allstate-figure is--two-thirds">
+                    <div class="allstate-image-placeholder" role="img" aria-label="Image 05 placeholder: customer and adjuster sentiment"></div>
+                    <figcaption class="title">Figure 05 - Customer and adjuster sentiment plotted across the same six stages, comparing the current experience against the proposed one.</figcaption>
+                </figure>
+
+                <div class="block is--text">
+                    <h2 class="heading is--small is--bold">Solution</h2>
+                    <p>Out of the journey map came four parts of the product that needed to exist.</p>
+                    <p><strong>Dispatch management.</strong> Establishing immediately whether anyone is hurt and whether emergency services or towing are needed, before anything about insurance is discussed.</p>
+                    <p><strong>Claim submission.</strong> Step-by-step guidance through the core claims process, designed to be completed on-site rather than later at a desk.</p>
+                    <p><strong>Service options.</strong> Recommendations for nearby repair and service facilities, with the ability to book an appointment directly.</p>
+                    <p><strong>Claim tracking.</strong> A dashboard for following the status of a submitted claim and receiving updates, so the customer is not left wondering what happens next.</p>
+                    <p>The central design move was progressive disclosure. Instead of presenting the full claim form at once, the new experience asks one thing at a time, pre-fills what Allstate already knows, and shows clear progress through four short steps. The first screen of the flow asks whether you are injured. Nothing about policies or vehicles appears until that is answered.</p>
+                </div>
+
+                <!-- Image 06: deck p.36; one representative screen for each of the four solution elements. -->
+                <figure class="block allstate-figure">
+                    <div class="allstate-solution-grid">
+                        <div>
+                            <div class="allstate-image-placeholder" role="img" aria-label="Image 06 placeholder: dispatch management"></div>
+                            <h3 class="title">Dispatch management</h3>
+                        </div>
+                        <div>
+                            <div class="allstate-image-placeholder" role="img" aria-label="Image 06 placeholder: claim submission"></div>
+                            <h3 class="title">Claim submission</h3>
+                        </div>
+                        <div>
+                            <div class="allstate-image-placeholder" role="img" aria-label="Image 06 placeholder: service options"></div>
+                            <h3 class="title">Service options</h3>
+                        </div>
+                        <div>
+                            <div class="allstate-image-placeholder" role="img" aria-label="Image 06 placeholder: claim tracking"></div>
+                            <h3 class="title">Claim tracking</h3>
+                        </div>
+                    </div>
+                    <figcaption class="title">Figure 06 - The four parts of the product that came out of the journey map, each addressing a different moment in the claims process.</figcaption>
+                </figure>
+
+                <div class="block is--text">
+                    <h2 class="heading is--small is--bold">Design Process</h2>
+                    <p><strong>Visual direction.</strong> I produced the style tile that set the visual direction for the app: typography, colour, photography, key components and the general feel of the interface. Allstate had begun building a UI kit, and the style tile established how that language would be applied to this product specifically. It was the piece I owned end to end, and it set the reference everything downstream was built against.</p>
+                </div>
+
+                <!-- Image 07: deck p.34, UI kit style guide. -->
+                <figure class="block allstate-figure">
+                    <div class="allstate-image-placeholder" role="img" aria-label="Image 07 placeholder: UI kit style guide"></div>
+                    <figcaption class="title">Figure 07 - The style tile I produced to set the visual direction: typography, colour, photography and core components, establishing how Allstate's refreshed brand would be applied to the claims experience.</figcaption>
+                </figure>
+
+                <div class="block is--text">
+                    <p><strong>Wireframes.</strong> Working with two other designers, I helped produce greyscale wireframes of the happy path, covering the full flow from dispatch through to the post-claim dashboard. Keeping this stage in greyscale kept the conversation on sequence and hierarchy rather than on visual detail.</p>
+                </div>
+
+                <!-- Image 08: deck p.32, low-fidelity flows. -->
+                <figure class="block allstate-figure">
+                    <div class="allstate-image-placeholder" role="img" aria-label="Image 08 placeholder: greyscale wireframes"></div>
+                    <figcaption class="title">Figure 08 - Greyscale wireframes of the happy path. Working without colour or brand kept early reviews focused on sequence and hierarchy.</figcaption>
+                </figure>
+
+                <div class="block is--text">
+                    <p><strong>Final designs.</strong> I was the sole designer producing the final high-fidelity mockups, applying the Allstate UI kit across the entire claims flow: dispatch management, claim initiation, the form-filling experience, claim review, submission, service options, the success state, claim status and the account dashboard. I presented these internally to our stakeholders and, in part, to the client, where they were approved.</p>
+                </div>
+
+                <!-- Image 09: deck p.36, complete key claims flow with its nine stage labels; largest image on the page. -->
+                <figure class="block allstate-figure">
+                    <div class="allstate-image-placeholder is--large" role="img" aria-label="Image 09 placeholder: complete nine-stage claims flow"></div>
+                    <figcaption class="title">Figure 09 - The complete claims flow, nine stages from the first question at the scene of the accident through to the account dashboard.</figcaption>
+                </figure>
+
+                <!-- Image 10: deck p.35, three or four full-scale screens, different from the hero selection. -->
+                <figure class="block allstate-figure">
+                    <div class="allstate-image-placeholder" role="img" aria-label="Image 10 placeholder: progressive disclosure in the claims form"></div>
+                    <figcaption class="title">Figure 10 - Progressive disclosure in practice. The form asks one thing at a time, pre-fills what Allstate already knows about the vehicle and the incident, and shows clear progress through four short steps.</figcaption>
+                </figure>
+
+                <div class="block is--text">
+                    <h2 class="heading is--small is--bold">Handoff</h2>
+                    <p>Most of the components in the final designs came from Allstate's US design system, which had recently been rebuilt and documented in Figma. Several components the claims flow needed did not exist there, so I extrapolated new ones from the existing system and documented them to the same standard before adding them back once the project was complete.</p>
+                    <p>I also annotated the designs for the development team, labelling components, return navigation, map elements, accordions, review summaries and button variants, so that the design intent survived the build rather than being reinterpreted during it. The aim was that the next designer to work on Allstate's mobile product would find a system they could build on, instead of a set of screens.</p>
+                </div>
+
+                <!-- Image 11: deck p.38, annotated service options screen. -->
+                <figure class="block allstate-figure is--two-thirds">
+                    <div class="allstate-image-placeholder" role="img" aria-label="Image 11 placeholder: annotated service options handoff"></div>
+                    <figcaption class="title">Figure 11 - Annotated handoff documentation. Components extrapolated from Allstate's existing design system were documented to the same standard and added back to it once the project closed.</figcaption>
+                </figure>
+
+                <div class="block is--text">
+                    <h2 class="heading is--small is--bold">Outcome</h2>
+                    <p>The work was presented to Allstate Canada and approved, and the engagement closed on the agreed scope. Allstate Canada took the claims experience we designed and used it as the basis for developing their own digital experience internally.</p>
+                    <p>That is the usual shape of a consulting engagement, and it is worth being plain about what it means. I do not know which specific decisions survived into the product customers use today. What I know is that the work was accepted, that it became the reference the client built from, and that the thinking behind it, particularly the move from one long form to a short guided flow that begins by asking whether you are hurt, was the thing they wanted to carry forward.</p>
+                </div>
+
+                <!-- Image 12: deck p.39, claim status timeline screen. -->
+                <figure class="block allstate-figure is--two-thirds">
+                    <div class="allstate-image-placeholder" role="img" aria-label="Image 12 placeholder: claim status timeline"></div>
+                    <figcaption class="title">Figure 12 - Claim tracking after submission, giving the customer visibility into where their claim stands rather than leaving them waiting on a phone call.</figcaption>
+                </figure>
+
+                <div class="block is--text">
+                    <h2 class="heading is--small is--bold">Reflections</h2>
+                    <p><em>[to come]</em></p>
+                </div>
+                <div class="pbot--100"></div>
             </section>
         </section>
         <div class="exit"></div>

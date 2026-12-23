@@ -955,6 +955,50 @@ html[data-protected-page]:not([data-case-study-unlocked]) #swup {
   background: #222;
 }
 
+.block.allstate-figure {
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 0;
+}
+
+.allstate-figure.is--two-thirds {
+  width: 66.667%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.allstate-image-placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  background: #222;
+}
+
+.allstate-image-placeholder.is--large {
+  aspect-ratio: 4 / 3;
+}
+
+.allstate-solution-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.allstate-solution-grid .allstate-image-placeholder {
+  aspect-ratio: 3 / 5;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 767px) {
+  .allstate-figure.is--two-thirds {
+    width: 100%;
+  }
+
+  .allstate-solution-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 991px) {
   .masonry-grid {
     flex-direction: column;
