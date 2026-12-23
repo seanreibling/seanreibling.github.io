@@ -1,3 +1,120 @@
+// This client-side prompt is a deterrent; the case-study files remain public.
+(() => {
+  const passwordHash = "03c6122eab205088943e4507801c4201e43e3b48969b3dc5e07b1003e367979c";
+  const sessionKey = `case-study-access:${passwordHash}`;
+  const protectedPaths = new Set(["/portfolio/urbanbarn", "/portfolio/allstate"]);
+  let destination = null;
+  let dialog;
+
+  function isUnlocked() {
+    try {
+      return sessionStorage.getItem(sessionKey) === "unlocked";
+    } catch (error) {
+      console.error("Could not read case study access from session storage:", error);
+      return false;
+    }
+  }
+
+  function unlockPage() {
+    document.documentElement.setAttribute("data-case-study-unlocked", "");
+  }
+
+  function openPrompt(target) {
+    destination = target;
+    const form = dialog.querySelector("form");
+    form.reset();
+    dialog.querySelector(".password-dialog__error").textContent = "";
+    dialog.querySelector("input").removeAttribute("aria-invalid");
+    dialog.showModal();
+    dialog.querySelector("input").focus();
+  }
+
+  function init() {
+    dialog = document.createElement("dialog");
+    dialog.className = "password-dialog";
+    dialog.setAttribute("aria-labelledby", "password-dialog-title");
+    dialog.innerHTML = `
+      <div class="password-dialog__header">
+        <div class="password-dialog__label">
+          <img src="/assets/icons/lock.svg" alt="">
+          <span class="title is--light">Protected</span>
+        </div>
+        <button class="password-dialog__close" type="button" aria-label="Close">
+          <img src="/assets/icons/close.svg" alt="">
+        </button>
+      </div>
+      <h2 class="heading is--large" id="password-dialog-title">Password protected</h2>
+      <p class="password-dialog__description">Enter the password to view this case study.</p>
+      <form class="password-dialog__form">
+        <label class="title" for="case-study-password">Password</label>
+        <input class="password-dialog__input" id="case-study-password" type="password"
+          autocomplete="current-password" required aria-describedby="password-dialog-error">
+        <p class="password-dialog__error" id="password-dialog-error" role="status"></p>
+        <button class="btn password-dialog__submit" type="submit">View case study</button>
+      </form>`;
+    document.body.appendChild(dialog);
+
+    dialog.querySelector(".password-dialog__close").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        dialog.close();
+      }
+    });
+    dialog.addEventListener("close", () => {
+      if (document.documentElement.hasAttribute("data-protected-page") && !isUnlocked()) {
+        window.location.assign("/");
+      }
+    });
+
+    dialog.querySelector("form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const input = dialog.querySelector("input");
+      const errorMessage = dialog.querySelector(".password-dialog__error");
+      try {
+        if (!window.crypto?.subtle) {
+          throw new Error("Password verification requires a secure connection.");
+        }
+        const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(input.value));
+        const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+        if (hash !== passwordHash) {
+          input.setAttribute("aria-invalid", "true");
+          errorMessage.textContent = "Incorrect password. Please try again.";
+          input.select();
+          return;
+        }
+        sessionStorage.setItem(sessionKey, "unlocked");
+        unlockPage();
+        dialog.close();
+        if (destination) window.location.assign(destination);
+      } catch (error) {
+        console.error("Could not unlock case study:", error);
+        errorMessage.textContent = "Unable to unlock this case study. Check that cookies and site data are enabled and use a secure connection.";
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest("a[href]");
+      if (!link || link.target || link.hasAttribute("download")) return;
+      const url = new URL(link.href, window.location.href);
+      const path = url.pathname.replace(/\/$/, "").replace(/\.html$/, "");
+      if (url.origin !== window.location.origin || !protectedPaths.has(path) || isUnlocked()) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      openPrompt(url.href);
+    }, true);
+
+    if (document.documentElement.hasAttribute("data-protected-page")) {
+      if (isUnlocked()) unlockPage();
+      else openPrompt(null);
+    }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+
 console.log("V2.85");
 
 const swup = new Swup({
@@ -143,7 +260,7 @@ swup.hooks.on('content:replace', () => {
 
 function initGridItemHover() {
   document.querySelectorAll('.grid-item').forEach(item => {
-    const img = item.querySelector('img');
+    const img = item.querySelector(':scope > img');
     if (!img) return;
 
     item.addEventListener('mouseenter', () => {
