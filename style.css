@@ -800,12 +800,12 @@ html[data-protected-page]:not([data-case-study-unlocked]) #swup {
 
 .password-dialog {
   box-sizing: border-box;
-  width: min(440px, calc(100% - 32px));
+  width: min(600px, calc(100% - 32px));
   max-width: none;
   padding: 32px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 4px;
-  background: #1c1c1c;
+  background: #141414;
   color: white;
 }
 
@@ -818,13 +818,16 @@ html[data-protected-page]:not([data-case-study-unlocked]) #swup {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 32px;
+  margin-bottom: 48px;
 }
 
 .password-dialog__label {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 4px;
+  background: #101010;
 }
 
 .password-dialog__label img {
@@ -840,37 +843,50 @@ html[data-protected-page]:not([data-case-study-unlocked]) #swup {
 }
 
 .password-dialog__close img {
-  width: 16px;
+  width: 20px;
   filter: invert(1);
-}
-
-.password-dialog__description {
-  margin-top: 12px;
-  color: #aaa;
-  font-size: 16px;
 }
 
 .password-dialog__form {
   display: grid;
-  gap: 12px;
-  margin-top: 32px;
+  gap: 8px;
+  margin-top: 40px;
+}
+
+.password-dialog__field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.password-dialog__field:focus-within {
+  border-color: rgba(255, 255, 255, 0.55);
 }
 
 .password-dialog__input {
   box-sizing: border-box;
   width: 100%;
-  padding: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 4px;
-  background: #141414;
+  min-width: 0;
+  padding: 8px;
+  border: 0;
+  outline: 0;
+  background: transparent;
   color: white;
   font-size: 16px;
 }
 
-.password-dialog__input:focus-visible,
 .password-dialog button:focus-visible {
-  outline: 2px solid rgb(141, 120, 255);
+  outline: 2px solid white;
   outline-offset: 2px;
+}
+
+.password-dialog__input::placeholder {
+  color: #858585;
+  opacity: 1;
 }
 
 .password-dialog__error {
@@ -878,9 +894,50 @@ html[data-protected-page]:not([data-case-study-unlocked]) #swup {
   font-size: 14px;
 }
 
+.password-dialog__error:empty {
+  display: none;
+}
+
 .password-dialog__submit {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 12px;
   border: 0;
+  border-radius: 4px;
+  background: white;
+  color: #141414;
+  font-size: 14px;
   cursor: pointer;
+}
+
+.password-dialog__submit:hover {
+  background: #ddd;
+}
+
+.password-dialog__submit img {
+  width: 16px;
+  filter: invert(1);
+}
+
+@media (max-width: 480px) {
+  .password-dialog {
+    padding: 24px;
+  }
+
+  .password-dialog__header {
+    margin-bottom: 40px;
+  }
+
+  .password-dialog__field {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .password-dialog__input {
+    flex-basis: 100%;
+  }
 }
 
 .case-study-placeholder {

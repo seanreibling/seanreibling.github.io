@@ -43,14 +43,17 @@
           <img src="/assets/icons/close.svg" alt="">
         </button>
       </div>
-      <h2 class="heading is--large" id="password-dialog-title">Password protected</h2>
-      <p class="password-dialog__description">Enter the password to view this case study.</p>
+      <h2 class="heading is--large" id="password-dialog-title">Password required</h2>
       <form class="password-dialog__form">
-        <label class="title" for="case-study-password">Password</label>
-        <input class="password-dialog__input" id="case-study-password" type="password"
-          autocomplete="current-password" required aria-describedby="password-dialog-error">
+        <div class="password-dialog__field">
+          <input class="password-dialog__input" id="case-study-password" type="password"
+            aria-label="Password" placeholder="Enter password here" autocomplete="current-password"
+            required aria-describedby="password-dialog-error">
+          <button class="password-dialog__submit" type="submit">
+            View case study <img src="/assets/icons/arw-r.svg" alt="">
+          </button>
+        </div>
         <p class="password-dialog__error" id="password-dialog-error" role="status"></p>
-        <button class="btn password-dialog__submit" type="submit">View case study</button>
       </form>`;
     document.body.appendChild(dialog);
 
